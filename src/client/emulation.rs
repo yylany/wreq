@@ -57,23 +57,23 @@ pub trait EmulationProviderFactory {
 pub struct EmulationProvider {
     /// TLS configuration for secure connections.
     #[builder(default, setter(into))]
-    pub(crate) tls_config: Option<TlsConfig>,
+    pub tls_config: Option<TlsConfig>,
 
     /// HTTP/1 connection settings.
     #[builder(default, setter(into))]
-    pub(crate) http1_config: Option<Http1Config>,
+    pub http1_config: Option<Http1Config>,
 
     /// HTTP/2 connection settings.
     #[builder(default, setter(into))]
-    pub(crate) http2_config: Option<Http2Config>,
+    pub http2_config: Option<Http2Config>,
 
     /// Default headers for all requests.
     #[builder(default, setter(into))]
-    pub(crate) default_headers: Option<HeaderMap>,
+    pub default_headers: Option<HeaderMap>,
 
     /// Header ordering for requests.
     #[builder(default, setter(strip_option, into))]
-    pub(crate) headers_order: Option<Cow<'static, [HeaderName]>>,
+    pub headers_order: Option<Cow<'static, [HeaderName]>>,
 }
 
 /// Implement `EmulationProviderFactory` for `EmulationProvider`.
